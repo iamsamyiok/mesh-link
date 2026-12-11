@@ -1,0 +1,22 @@
+[package]
+name = "mesh-link"
+version = "1.0.0"
+edition = "2021"
+description = "Device mesh messaging: admin/visitor roles, file transfer, MQTT relay"
+
+[dependencies]
+rumqttc = "0.24"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+anyhow = "1"
+uuid = { version = "1", features = ["v4"] }
+chrono = "0.4"
+base64 = "0.22"
+sha2 = "0.10"
+open = "5"
+
+[profile.release]
+opt-level = 2
+lto = true
+strip = true
